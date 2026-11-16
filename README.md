@@ -1,7 +1,8 @@
 # Sourcebook starter
 
 The starting repo for the capstone in the [PixioLab AI Mentor](https://pixiolab.com)
-45-day path. Over six weeks it grows into one system:
+45-day path ([see all 45 days](https://pixiolab.com/roadmap)). Over six weeks it
+grows into one system:
 
 - **Sourcebook**: hybrid-search RAG with citations and permission-aware retrieval.
 - **Groundtruth**: the eval harness that measures its retrieval.
