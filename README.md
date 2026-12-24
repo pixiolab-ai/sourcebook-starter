@@ -17,7 +17,8 @@ until the day that fills it.
 1. **Create your repo.** On this page, click **Use this template → Create a new
    repository**. Make it **public**: the checks on pixiolab.com read public repos
    only. `sourcebook` is a good name.
-2. **Clone and install.** You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+2. **Clone and install.** You need [uv](https://docs.astral.sh/uv/). It fetches
+   Python 3.12, the version in `.python-version`, if you don't have it.
 
    ```bash
    git clone https://github.com/YOUR-NAME/sourcebook.git
@@ -26,7 +27,8 @@ until the day that fills it.
    ```
 
    `uv sync` creates `.venv/` and `uv.lock`. Commit `uv.lock`, so a fresh clone
-   installs the same versions.
+   installs the same versions. Leave the Python version as it is for now: the
+   search store you add on Day 17 has no build for Python 3.15 yet.
 3. **Add your key.** Run `cp .env.example .env` and paste in an API key made
    just for this project. `.env` is git-ignored: check that `git status` never
    lists it. If a key ever reaches GitHub, revoke it in your provider's console,
