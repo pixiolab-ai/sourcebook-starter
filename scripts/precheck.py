@@ -122,13 +122,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Check a checkpoint tag's required and forbidden paths, as pixiolab.com does.",
     )
-    parser.add_argument("tag", choices=list(CHECKS), help="the checkpoint tag to check")
+    parser.add_argument("tag", help="the checkpoint tag to check, for example v0.1 or v0.1.1")
     parser.add_argument(
         "--worktree",
         action="store_true",
         help="check the files you'd commit now instead of the files at the tag",
     )
     args = parser.parse_args(argv)
+    base = ".".join(args.tag.split(".")[:2])  # v0.1.1 repairs v0.1, so it needs the same files
+    if base not in CHECKS:
+        parser.error(f"there's no {args.tag}, choose from {', '.join(CHECKS)}")
 
     try:
         repo = repo_root(Path.cwd())
@@ -142,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"precheck: {err}", file=sys.stderr)
         return 2
 
-    results = check(args.tag, files)
+    results = check(base, files)
     print(f"Checkpoint {args.tag}: checking {source}\n")
     for kind, path, passed in results:
         if kind == "required":
@@ -151,16 +154,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {'ok' if passed else 'FOUND':8} no {path} committed")
 
     failed = [(kind, path) for kind, path, passed in results if not passed]
-    if CHECKS[args.tag].get("requireGreenCI"):
-        ci = "CI must be green at the tag (from v0.6 on)"
-    else:
-        ci = "CI is a warning only until v0.6"
-    print(
-        f"\nNot checked here: the repo is public, the tag is pushed "
-        f"(git push origin {args.tag}), and CI. {ci}."
-    )
+    print(f"\nPush the tag, too: git push origin {args.tag}")
+    if CHECKS[base].get("requireGreenCI"):
+        print("From v0.6 on, the tests on GitHub must be green at the tag.")
     if not failed:
-        print("All path checks pass.")
+        print("Nothing is missing.")
         return 0
 
     print(f"\n{len(failed)} check(s) failed.")

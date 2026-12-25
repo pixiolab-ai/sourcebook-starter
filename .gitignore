@@ -30,6 +30,12 @@ chroma/
 # Results scratch: commit real eval runs to results/, try things in results/scratch/
 results/scratch/
 
+# What an AI assistant keeps for itself: it can hold keys, too
+.claude/settings.local.json
+
+# Your own version of a file, when uv run ours has brought the course's
+*.mine*.txt
+
 # Editors and operating systems
 .DS_Store
 .idea/

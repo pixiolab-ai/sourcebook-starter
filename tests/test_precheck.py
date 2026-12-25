@@ -36,6 +36,7 @@ def commit_and_tag(repo: Path, tag: str, *extra: str) -> None:
 @pytest.fixture
 def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     git(tmp_path, "init", "-q")
+    git(tmp_path, "config", "core.excludesFile", os.devnull)  # and your personal ignore list
     monkeypatch.chdir(tmp_path)
     return tmp_path
 
@@ -64,6 +65,8 @@ def test_tag_with_missing_path_fails_then_passes_once_fixed(repo, capsys):
     write(repo, "EXPERIMENTS.md")
     commit_and_tag(repo, "v0.1", "-f")
     assert precheck.main(["v0.1"]) == 0
+    commit_and_tag(repo, "v0.1.1")  # a patch needs the same files
+    assert precheck.main(["v0.1.1"]) == 0
 
 
 def test_tag_mode_reads_the_tag_not_the_working_tree(repo):

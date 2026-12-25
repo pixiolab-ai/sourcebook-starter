@@ -1,7 +1,6 @@
-"""llm: the one way your code calls a model. Empty until you fill it.
+"""llm: talks to a language model. Empty until Week 1.
 
-Week 1 fills it: on Day 6 you move the client out of warmups/hello_llm.py and
-log every call to JSONL (https://pixiolab.com/path/d06). Week 2 adds a timeout,
-retries on 429, 5xx and timeouts only, and cost per call
-(https://pixiolab.com/path/d12). Sourcebook and Groundtruth reuse it.
+On Day 2 you add tokens.py, which estimates how many tokens a text has. On Day 6
+you add client.py. It sends your questions to Claude, and every answer leaves a
+line in a log.
 """
